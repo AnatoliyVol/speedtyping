@@ -170,7 +170,8 @@ const Home = () => {
               }}
               onMouseEnter={hoverEnter}
               onMouseLeave={hoverLeave}
-              onClick={() => {}}
+              onClick={() => navigate('/daily')}
+
             >
               <div style={titleStyle}>Тренажёр дня</div>
               <div style={subtitleStyle}>

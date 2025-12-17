@@ -8,6 +8,7 @@ import {
 } from 'react-router-dom';
 
 import Sidebar from './assets/Sidebar';
+import Dayly from './assets/Dayly';
 import Home from './assets/Home';
 import TypingTrainer from './assets/TypingTrainer';
 import Profile from './assets/Profile';
@@ -22,11 +23,14 @@ const AppLayout = () => {
     <>
       {!hideSidebar && <Sidebar />}
       <Routes>
-        <Route path="/" element={<Home />} />
-        <Route path="/trainer" element={<TypingTrainer />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/leaderboard" element={<Leaderboard />} />
-      </Routes>
+  <Route path="/" element={<Home />} />
+  <Route path="/trainer" element={<TypingTrainer />} />
+  <Route path="/daily" element={<Dayly />} />
+  <Route path="/profile" element={<Profile />} />
+  <Route path="/leaderboard" element={<Leaderboard />} />
+  <Route path="/dayly" element={<Dayly />} />
+</Routes>
+
     </>
   );
 };

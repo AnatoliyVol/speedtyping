@@ -5,6 +5,7 @@ import { useNavigate } from 'react-router-dom';
 const BUTTONS = [
   { icon: '📊', label: 'Витрина', route: '/' },
   { icon: '⌨️', label: 'Тренажёр', route: '/trainer' },
+   { icon: '⏰', label: 'Тренажёр дня', route: '/daily' },
   { icon: '👤', label: 'Профиль', route: '/profile' },
   { icon: '🏆', label: 'Списки лидеров', route: '/leaderboard' },
 ];
