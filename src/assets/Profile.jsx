@@ -3,6 +3,68 @@ import React, { useState, useEffect } from 'react';
 
 const HEADER_HEIGHT = 64;
 
+// ───────────────────────────────────────────────
+// Мини‑версия профиля для витрины
+// ───────────────────────────────────────────────
+export const MiniProfile = ({ user }) => {
+  const u =
+    user ||
+    {
+      name: 'Ваше имя',
+      email: 'you@example.com',
+      level: 1,
+      bestSpeed: 0,
+      bestAccuracy: 0,
+    };
+
+  return (
+    <div style={{ marginTop: 8 }}>
+      <div
+        style={{
+          display: 'flex',
+          alignItems: 'center',
+          gap: 12,
+          marginBottom: 10,
+        }}
+      >
+        <div
+          style={{
+            width: 44,
+            height: 44,
+            borderRadius: '50%',
+            background: 'linear-gradient(135deg, #41e8e0, #22bbaa)',
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            color: '#132d2e',
+            fontWeight: 800,
+            fontSize: 20,
+          }}
+        >
+          {(u.name || 'U').trim().charAt(0).toUpperCase()}
+        </div>
+        <div>
+          <div style={{ fontWeight: 600 }}>{u.name}</div>
+          <div style={{ fontSize: 12, color: '#8fd5cf' }}>
+            Уровень {u.level}
+          </div>
+          <div style={{ fontSize: 11, opacity: 0.7 }}>{u.email}</div>
+        </div>
+      </div>
+
+      <div style={{ fontSize: 13, opacity: 0.85 }}>
+        Лучшая скорость: <b>{u.bestSpeed} зн/мин</b>
+      </div>
+      <div style={{ fontSize: 13, opacity: 0.85 }}>
+        Точность: <b>{u.bestAccuracy}%</b>
+      </div>
+    </div>
+  );
+};
+
+// ───────────────────────────────────────────────
+// Полная страница профиля
+// ───────────────────────────────────────────────
 const Profile = () => {
   const [user, setUser] = useState({
     name: 'Ваше имя',
@@ -59,7 +121,7 @@ const Profile = () => {
         flexDirection: 'column',
       }}
     >
-      {/* Шапка как у тренажёра */}
+      {/* Шапка */}
       <div
         style={{
           height: HEADER_HEIGHT,
@@ -87,7 +149,7 @@ const Profile = () => {
         </span>
       </div>
 
-      {/* Центрированный контент профиля */}
+      {/* Контент профиля */}
       <div
         style={{
           flex: 1,
